@@ -1,0 +1,54 @@
+# Gradient Descent demo 配置
+# 由 scenes/gradient_descent/scene.py 读取
+
+title: "Gradient Descent"
+subtitle: "梯度下降"
+
+# 目标函数: f(x) = 0.5·(x − 3)² + 1, 极小点 (3, 1)
+function:
+  name: "parabola"
+  x_star: 3.0          # 极小值点
+  y_star: 1.0
+  coeffs: [0.5, -3.0, 5.5]   # 0.5·x² − 3·x + 5.5  ==  0.5·(x−3)² + 1
+
+# 优化器
+optimizer:
+  start_x: 5.5
+  learning_rate: 0.25
+  steps: 25
+
+# 坐标系范围
+axes:
+  x_range: [0, 6, 1]
+  y_range: [0, 6, 1]
+
+# 各 phase 显示的公式
+formulas:
+  intro: "x_{t+1} = x_t - \\eta \\, \\nabla f(x_t)"
+  curve: "f(x) = \\tfrac{1}{2}(x-3)^2 + 1"
+  tangent: "\\nabla f(x_t) = x_t - 3"
+  step: "x_{t+1} = x_t - \\eta (x_t - 3)"
+  converge: "x^\\star = \\arg\\min f(x)"
+
+# 字幕脚本 (zh, en)
+subtitles:
+  - zh: "我们想找一个函数的最小值。"
+    en: "We want to find the minimum of a function."
+  - zh: "目标函数是一条开口向上的抛物线。"
+    en: "The target is an upward-opening parabola."
+  - zh: "从一个初始点出发。"
+    en: "Start from an initial point."
+  - zh: "梯度 (切线斜率) 指向函数上升方向。"
+    en: "The gradient (tangent slope) points uphill."
+  - zh: "沿负梯度方向走一步, 函数值下降。"
+    en: "Step in the negative-gradient direction — f decreases."
+  - zh: "重复迭代, 轨迹逐步逼近极小点。"
+    en: "Repeat — the trajectory converges to the minimum."
+  - zh: "收敛到极小值。"
+    en: "Converged to the minimum."
+
+# 主题色覆盖 (与 OLS 一致)
+theme:
+  primary: "#0984e3"
+  accent: "#d63031"
+  success: "#00b894"

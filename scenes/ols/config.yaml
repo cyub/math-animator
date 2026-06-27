@@ -1,0 +1,60 @@
+# OLS demo 配置
+# 由 scenes/ols/scene.py 读取，驱动数据点 / 字幕 / 公式 / 主题。
+
+title: "Ordinary Least Squares"
+subtitle: "最小二乘法"
+
+# 观测数据 (math 坐标, 不是像素)
+points:
+  - [1.0, 2.0]
+  - [2.0, 3.5]
+  - [3.0, 3.2]
+  - [4.0, 4.6]
+  - [5.0, 5.0]
+  - [6.0, 6.6]
+  - [7.0, 7.0]
+  - [8.0, 8.4]
+  - [9.0, 8.0]
+
+# 坐标系范围
+axes:
+  x_range: [0, 10, 1]
+  y_range: [0, 10, 1]
+
+# 初始 (未拟合) 直线参数
+initial:
+  slope: 0.0
+  intercept: 5.0
+
+# 各 phase 显示的公式
+formulas:
+  intro: "y = \\beta_0 + \\beta_1 x + \\varepsilon"
+  residual: "y_i - \\hat{y}_i"
+  square: "\\varepsilon_i^2"
+  rss: "\\mathrm{RSS} = \\sum (y_i - \\hat{y}_i)^2"
+  done: "\\min \\sum \\varepsilon_i^2"
+
+# 字幕脚本 (zh, en) — 8 个 phase 顺序对应
+subtitles:
+  - zh: "首先，我们有一组观测数据点。"
+    en: "First, we have a set of observed data points."
+  - zh: "我们想找到一条最佳拟合直线来描述趋势。"
+    en: "We want to find a best-fit line for the trend."
+  - zh: "从一条水平直线开始。"
+    en: "Start with a horizontal line."
+  - zh: "每个点到直线的垂直距离叫作残差。"
+    en: "The vertical gap from each point to the line is its residual."
+  - zh: "把残差平方 — 用正方形的面积表示。"
+    en: "Square the residual — shown as the area of a square."
+  - zh: "所有残差平方求和，得到 RSS。"
+    en: "Sum the squared residuals to get RSS."
+  - zh: "旋转并平移直线，让 RSS 最小。"
+    en: "Rotate and shift the line to minimize RSS."
+  - zh: "当 RSS 最小时，得到最优拟合。"
+    en: "When RSS is minimized, we have the optimal fit."
+
+# 主题色覆盖 (可选)
+theme:
+  primary: "#0984e3"
+  accent: "#d63031"
+  success: "#00b894"
